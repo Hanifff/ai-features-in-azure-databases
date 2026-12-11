@@ -47,7 +47,9 @@ def payload(rows, sql, ms, panel=None, value=None, extra=None):
 
 
 def fail(exc: Exception):
-    return jsonify({"error": f"{type(exc).__name__}: {exc}"}), 500
+    # The browser gets the error type only; the traceback goes to the server log.
+    app.logger.exception("Request failed")
+    return jsonify({"error": f"{type(exc).__name__}. See the server log for details."}), 500
 
 
 @app.route("/")
